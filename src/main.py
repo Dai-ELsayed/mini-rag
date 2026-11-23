@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routes import base, data_endpoints
+from routes import base, data_endpoints, nlp_endpoints
 from motor.motor_asyncio import AsyncIOMotorClient
 from contextlib import asynccontextmanager
 from helper.config import get_settings   # from dotenv import load_dotenv # load_dotenv(".env")
@@ -52,4 +52,5 @@ app=FastAPI(lifespan=lifespan)
 
 app.include_router(base.base_router)
 app.include_router(data_endpoints.data_router)
+app.include_router(nlp_endpoints.nlp_router)
 
