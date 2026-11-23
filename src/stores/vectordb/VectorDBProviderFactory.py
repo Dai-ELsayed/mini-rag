@@ -5,7 +5,7 @@ from controllers.BaseController import BaseController
 class VectorDBProviderFactory:
     def __init__(self, config):
         self.config=config
-        self.base_controller=BaseController
+        self.base_controller=BaseController()
 
     def creat(self, provider: str):
         if provider ==VectorDBEnums.QDRANT.value:
