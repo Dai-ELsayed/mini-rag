@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from helper.config import get_settings   # from dotenv import load_dotenv # load_dotenv(".env")
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
+from stores.llm.templates.template_parser import TemplateParser
 
 
 @asynccontextmanager
@@ -39,6 +40,12 @@ async def lifespan(app: FastAPI):
     # vector db client
     app.vectordb_client=vector_provider_factory.creat(provider=settings.VECTOR_DB_BACKEND)
     app.vectordb_client.connect()
+
+    # template_parser
+    app.template_parser=TemplateParser(
+        language=settings.primary_language,
+        default_language=settings.default_language
+    )
 
 
     yield
