@@ -8,7 +8,7 @@ class GROQProvider(LLMInterface):
             self,
             api_key: str,
             default_input_max_characters: int = 1000,
-            default_generation_max_output_tokens: int = 1000,
+            default_generation_max_output_tokens: int = 2000,
             default_generation_temperature: float = 0.1):
 
         self.api_key=api_key
@@ -83,12 +83,11 @@ class GROQProvider(LLMInterface):
             "GroqProvider does not support embeddings"
         )
 
-    def construct_prompt(self, prompt:str, role:str):
-        return{
-            "role":role,
-            "content": self.process_text(prompt)
+    def construct_prompt(self, prompt: str, role: str):
+        return {
+            "role": role,
+            "content": prompt.strip()
         }
-    
 
 
     
