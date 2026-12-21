@@ -7,7 +7,7 @@ class GROQProvider(LLMInterface):
     def __init__(
             self,
             api_key: str,
-            default_input_max_characters: int = 1000,
+            default_input_max_characters: int = 3000,
             default_generation_max_output_tokens: int = 2000,
             default_generation_temperature: float = 0.1):
 
@@ -86,7 +86,7 @@ class GROQProvider(LLMInterface):
     def construct_prompt(self, prompt: str, role: str):
         return {
             "role": role,
-            "content": prompt.strip()
+            "content": self.process_text(prompt)
         }
 
 
